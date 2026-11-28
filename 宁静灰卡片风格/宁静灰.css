@@ -1,0 +1,544 @@
+/* ============================================================
+   宁静灰（By PPY）→ Clash Verge Rev v2.5.10 · Windows 10 适配版
+   ------------------------------------------------------------
+   说明：原主题是 HeroUI 变量体系（--heroui-* / .main / .side），
+   不是 Clash Verge 的 MUI 体系，没法直接套用。本文件是“设计移植”：
+   - 原版的 HSL 色值、渐变、明暗关系 1:1 保留，没有改色
+   - --custom-main-background  → Clash Verge 主区域底色
+   - --custom-side-background  → 左侧边栏渐变
+   - --custom-primary-background → 主按钮 / 选中菜单的渐变
+   - content1~4 / default 色阶 → 卡片、悬停、边框、次级表面
+   - 下拉菜单的默认阴影（原 [data-slot="content"] 那组）→ 对话框/弹出菜单
+   风格要点也按原版保留：哑光纯色、无背景图、几乎无阴影、1px 细边框。
+   因为是纯色平面设计，本主题不用 backdrop-filter，Win10 上非常流畅。
+   使用方法：设置 → 主题设置 → CSS 注入，整份粘贴保存。
+   建议配合：主题设置里的“主题颜色”填 #7E8FA0，让开关、进度条、
+   链接等由软件调色板控制的零星元素也统一成灰蓝（CSS 已覆盖大部分，
+   这一步是补漏）。浅色/深色跟随软件的主题模式切换。
+   ============================================================ */
+
+/* ==================== 色板变量（与原版同名同值） ==================== */
+/* v2 修复：变量默认挂在 :root 上（深色为默认，因用户主用深色），
+   再由浅/深属性块覆盖。v1 只写 [data-theme] 祖先选择器，在 v2.5.10 的
+   @scope 注入下匹配不到根元素，变量整体失效（见文末 v2 说明）。 */
+:root {
+    --heroui-primary: 210 10% 60%;
+    --heroui-secondary: 210 10% 45%;
+    --heroui-content1: 210 10% 20%;
+    --heroui-content2: 210 10% 30%;
+    --heroui-content3: 210 10% 40%;
+    --heroui-content4: 210 10% 50%;
+    --heroui-default: 210 10% 40%;
+    --heroui-default-100: 210 10% 35%;
+    --heroui-default-200: 210 10% 40%;
+    --heroui-default-300: 210 10% 45%;
+    --heroui-default-400: 210 10% 50%;
+    --heroui-default-500: 210 10% 55%;
+    --heroui-foreground: 210 10% 85%;
+    --heroui-background: 210 15% 10%;
+    --custom-primary-background: linear-gradient(135deg, hsl(210, 15%, 50%) 0%, hsl(210, 15%, 45%) 100%);
+    --custom-main-background: hsl(210, 10%, 12%);
+    --custom-side-background: linear-gradient(135deg, hsl(210, 10%, 5%) 0%, hsl(210, 10%, 12%) 100%);
+    --shadow-soft: 0px 4px 10px rgba(0, 0, 0, 0.02);
+    --divider: rgba(211, 217, 222, 0.12);
+}
+
+:root[data-theme="light"],
+:root[data-mui-color-scheme="light"],
+[data-theme="light"] {
+    --heroui-primary: 210 10% 60%;
+    --heroui-secondary: 210 10% 45%;
+    --heroui-content1: 200 10% 95%;
+    --heroui-content2: 200 10% 92%;
+    --heroui-content3: 200 10% 90%;
+    --heroui-content4: 200 10% 85%;
+    --heroui-default: 200 10% 85%;
+    --heroui-default-100: 200 10% 95%;
+    --heroui-default-200: 200 10% 88%;
+    --heroui-default-300: 200 10% 80%;
+    --heroui-default-400: 200 10% 75%;
+    --heroui-default-500: 200 10% 65%;
+    --heroui-foreground: 200 10% 30%;
+    --heroui-background: 210 15% 95%;
+    --custom-primary-background: linear-gradient(135deg, hsl(210, 15%, 65%) 0%, hsl(210, 15%, 60%) 100%);
+    --custom-main-background: hsl(210, 10%, 92%);
+    --custom-side-background: linear-gradient(135deg, hsl(210, 10%, 85%) 0%, hsl(210, 10%, 92%) 100%);
+    --shadow-soft: 0px 4px 10px rgba(0, 0, 0, 0.02);
+    --divider: rgba(69, 79, 87, 0.12);
+}
+
+:root[data-theme="dark"],
+:root[data-mui-color-scheme="dark"],
+[data-theme="dark"] {
+    --heroui-primary: 210 10% 60%;
+    --heroui-secondary: 210 10% 45%;
+    --heroui-content1: 210 10% 20%;
+    --heroui-content2: 210 10% 30%;
+    --heroui-content3: 210 10% 40%;
+    --heroui-content4: 210 10% 50%;
+    --heroui-default: 210 10% 40%;
+    --heroui-default-100: 210 10% 35%;
+    --heroui-default-200: 210 10% 40%;
+    --heroui-default-300: 210 10% 45%;
+    --heroui-default-400: 210 10% 50%;
+    --heroui-default-500: 210 10% 55%;
+    --heroui-foreground: 210 10% 85%;
+    --heroui-background: 210 15% 10%;
+    --custom-primary-background: linear-gradient(135deg, hsl(210, 15%, 50%) 0%, hsl(210, 15%, 45%) 100%);
+    --custom-main-background: hsl(210, 10%, 12%);
+    --custom-side-background: linear-gradient(135deg, hsl(210, 10%, 5%) 0%, hsl(210, 10%, 12%) 100%);
+    --shadow-soft: 0px 4px 10px rgba(0, 0, 0, 0.02);
+    --divider: rgba(211, 217, 222, 0.12);
+}
+
+/* ==================== Windows 字体 ==================== */
+body, .MuiTypography-root, .MuiButton-root, .MuiListItemText-root, input, button {
+    font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI",
+        Roboto, "Helvetica Neue", Arial, sans-serif,
+        "Apple Color Emoji", "twemoji mozilla" !important;
+}
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+/* ==================== 整体布局 ==================== */
+/* 主区域 = 原版 .main；侧边栏 = 原版 .side */
+.layout, .windows.layout, .macos.layout, .linux.layout {
+    background: var(--custom-main-background) !important;
+}
+.layout-content__left {
+    background: var(--custom-side-background) !important;
+    border-right: 1px solid var(--divider) !important;
+}
+.layout-content, .layout-content__right, .the-content,
+.the_titlebar, .the-bar, .base-container {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+section, .MuiBox-root { background-color: transparent !important; }
+
+/* Logo 区：content2 表面 + 细边 */
+.the-logo {
+    background-color: hsl(var(--heroui-content2)) !important;
+    border: 1px solid var(--divider) !important;
+    border-radius: 14px !important;
+    box-shadow: var(--shadow-soft) !important;
+}
+
+/* ==================== 左侧菜单 ==================== */
+.the-menu { display: flex !important; flex-direction: column !important; gap: 8px !important; padding: 0 !important; margin: 0 !important; list-style-type: none !important; }
+.the-menu .MuiListItemButton-root {
+    border-radius: 12px !important;
+    background-color: transparent !important;
+    transition: background-color 0.2s ease !important;
+}
+.the-menu .MuiListItemButton-root:not(.Mui-selected):hover {
+    background-color: hsl(var(--heroui-content3)) !important;
+}
+/* 选中菜单 = 原版 .bg-primary 渐变，白字 */
+.the-menu .Mui-selected {
+    background: var(--custom-primary-background) !important;
+    box-shadow: var(--shadow-soft) !important;
+    border: 1px solid var(--divider) !important;
+}
+.the-menu .Mui-selected .MuiTypography-root,
+.the-menu .Mui-selected .MuiListItemIcon-root,
+.the-menu .Mui-selected .MuiSvgIcon-root {
+    color: #fff !important;
+    fill: #fff !important;
+}
+
+/* 左下流量卡 = content1 表面 */
+.the-traffic > div, .the-traffic .css-79elbk {
+    background-color: hsl(var(--heroui-content1)) !important;
+    border: 1px solid var(--divider) !important;
+    border-radius: 14px !important;
+    box-shadow: var(--shadow-soft) !important;
+}
+
+/* ==================== 卡片（Paper） ==================== */
+.MuiPaper-root {
+    background-color: hsl(var(--heroui-content1)) !important;
+    background-image: none !important;
+    border: 1px solid var(--divider) !important;
+    border-radius: 14px !important;
+    box-shadow: var(--shadow-soft) !important;
+}
+
+/* ==================== 文字 ==================== */
+.MuiTypography-root, .MuiListItemText-root { color: hsl(var(--heroui-foreground)) !important; }
+.MuiTypography-colorTextSecondary, .MuiListItemText-secondary {
+    color: hsl(var(--heroui-foreground) / 0.65) !important;
+}
+a { color: hsl(var(--heroui-primary)) !important; }
+
+/* ==================== 按钮 ==================== */
+/* 主按钮 = 原版 .bg-primary 渐变 */
+.MuiButton-contained {
+    background: var(--custom-primary-background) !important;
+    color: #fff !important;
+    border: none !important;
+    box-shadow: var(--shadow-soft) !important;
+    border-radius: 10px !important;
+}
+.MuiButton-contained:hover { filter: brightness(1.05) !important; }
+.MuiButton-outlined {
+    background-color: transparent !important;
+    border: 1px solid hsl(var(--heroui-default-300)) !important;
+    color: hsl(var(--heroui-foreground)) !important;
+    border-radius: 10px !important;
+}
+.MuiButton-outlined:hover { background-color: hsl(var(--heroui-content3)) !important; }
+.MuiButton-text { color: hsl(var(--heroui-foreground)) !important; }
+.MuiButton-text:hover { background-color: hsl(var(--heroui-content3)) !important; }
+/* 模式切换等按钮组：选中态用渐变 */
+.MuiButtonGroup-root .MuiButton-contained {
+    background: var(--custom-primary-background) !important;
+    box-shadow: none !important;
+}
+
+/* ==================== 开关 / 进度条 / 勾选 ==================== */
+.MuiSwitch-switchBase.Mui-checked { color: hsl(var(--heroui-primary)) !important; }
+.MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track { background-color: hsl(var(--heroui-primary)) !important; opacity: 0.55 !important; }
+.MuiLinearProgress-bar { background-color: hsl(var(--heroui-primary)) !important; }
+.MuiLinearProgress-root { background-color: hsl(var(--heroui-default-200)) !important; }
+.MuiCheckbox-root.Mui-checked, .MuiRadio-root.Mui-checked { color: hsl(var(--heroui-primary)) !important; }
+
+/* ==================== 输入框 / 下拉 ==================== */
+.MuiOutlinedInput-root, .MuiSelect-root {
+    background-color: hsl(var(--heroui-content2)) !important;
+    border-radius: 10px !important;
+}
+.MuiOutlinedInput-notchedOutline { border: 1px solid var(--divider) !important; }
+.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline { border-color: hsl(var(--heroui-default-300)) !important; }
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+    border: 1px solid hsl(var(--heroui-primary)) !important;
+}
+.MuiOutlinedInput-input, .MuiSelect-select { color: hsl(var(--heroui-foreground)) !important; }
+
+/* ==================== 对话框 / 弹出菜单（原版下拉的默认阴影） ==================== */
+.MuiDialog-paper, .MuiMenu-paper, .MuiPopover-paper {
+    background-color: hsl(var(--heroui-content1)) !important;
+    background-image: none !important;
+    border: 1px solid var(--divider) !important;
+    border-radius: 14px !important;
+    box-shadow: 0px 0px 15px 0px rgb(0 0 0 / 0.06),
+        0px 2px 30px 0px rgb(0 0 0 / 0.22),
+        inset 0px 0px 1px 0px rgb(255 255 255 / 0.15) !important;
+}
+.MuiMenuItem-root:hover { background-color: hsl(var(--heroui-content3)) !important; }
+
+/* ==================== 标签 Chip ==================== */
+.MuiChip-root {
+    background-color: hsl(var(--heroui-default-100)) !important;
+    border: 1px solid var(--divider) !important;
+    color: hsl(var(--heroui-foreground)) !important;
+    border-radius: 8px !important;
+}
+.MuiChip-label { color: hsl(var(--heroui-foreground)) !important; font-weight: 500 !important; }
+/* 功能色 Chip（成功/失败）保留软件原色，不染灰，以免看不出状态 */
+.MuiChip-colorSuccess, .MuiChip-colorError { border: 1px solid var(--divider) !important; }
+
+/* ==================== 代理页 ==================== */
+/* 节点卡片：content1 表面，悬停升一阶到 content2/content3 */
+.MuiListItemButton-root:has(.the-check),
+.MuiListItemButton-root:has(.css-i6bazn) {
+    background-color: hsl(var(--heroui-content1)) !important;
+    border: 1px solid var(--divider) !important;
+    border-radius: 12px !important;
+    box-shadow: var(--shadow-soft) !important;
+    transition: background-color 0.2s ease !important;
+}
+.MuiListItemButton-root:has(.the-check):hover,
+.MuiListItemButton-root:has(.css-i6bazn):hover {
+    background-color: hsl(var(--heroui-content3)) !important;
+}
+/* 选中节点：主色细边 + content2 底 */
+.MuiListItemButton-root:has(.the-check).Mui-selected,
+.MuiListItemButton-root:has(.css-i6bazn).Mui-selected {
+    background-color: hsl(var(--heroui-content2)) !important;
+    border: 1px solid hsl(var(--heroui-primary)) !important;
+}
+/* 代理组吸顶头：覆盖内联深色（旧值 + v2.5.10 的 46,48,61），统一为 content2 */
+.MuiListItemButton-root[style*="rgb(40, 42, 54)"][role="button"],
+.MuiListItemButton-root[style*="rgb(46, 48, 61)"][role="button"] {
+    background: hsl(var(--heroui-content2)) !important;
+    background-color: hsl(var(--heroui-content2)) !important;
+    border: 1px solid var(--divider) !important;
+    border-radius: 12px !important;
+}
+div[data-index][style*="background-color: rgb(30, 31, 39)"],
+div[data-index][style*="background-color: rgb(46, 48, 61)"],
+div[data-index][style*="background-color: rgb(43, 45, 57)"] {
+    background-color: transparent !important;
+}
+/* 节点小标签（AnyTLS / UDP / Hysteria2 等） */
+.css-3968q3, .css-8xwtgu, .css-1my8ge9 {
+    background-color: hsl(var(--heroui-default-100)) !important;
+    border: 1px solid var(--divider) !important;
+    color: hsl(var(--heroui-foreground) / 0.75) !important;
+    border-radius: 5px !important;
+}
+/* 右侧字母索引 */
+.css-zmn0ho { right: 10px !important; }
+.css-zmn0ho .MuiButton-root, .css-zmn0ho button {
+    color: hsl(var(--heroui-foreground) / 0.55) !important;
+    font-weight: 600 !important;
+}
+.css-zmn0ho .MuiButton-root:hover, .css-zmn0ho button:hover {
+    color: hsl(var(--heroui-primary)) !important;
+    background-color: hsl(var(--heroui-content3)) !important;
+}
+/* 延迟数字：保持软件自带状态色，只统一字重 */
+.the-delay { font-weight: 600 !important; }
+
+/* ==================== 订阅页（结构选择器，不靠哈希） ==================== */
+.MuiBox-root[aria-selected="false"]:has(.MuiLinearProgress-root) {
+    background-color: hsl(var(--heroui-content1)) !important;
+    border: 1px solid var(--divider) !important;
+    border-radius: 14px !important;
+    box-shadow: var(--shadow-soft) !important;
+    transition: background-color 0.2s ease !important;
+}
+.MuiBox-root[aria-selected="false"]:has(.MuiLinearProgress-root):hover {
+    background-color: hsl(var(--heroui-content2)) !important;
+}
+.MuiBox-root[aria-selected="true"]:has(.MuiLinearProgress-root) {
+    background-color: hsl(var(--heroui-content2)) !important;
+    border: 1px solid hsl(var(--heroui-primary)) !important;
+    border-radius: 14px !important;
+    box-shadow: var(--shadow-soft) !important;
+}
+
+/* ==================== 设置页 ==================== */
+.MuiListItemButton-root:hover { background-color: hsl(var(--heroui-content3)) !important; }
+.css-1gbtqfx, .css-gx1uym, .css-1o5upzb {
+    background-color: hsl(var(--heroui-content1)) !important;
+    border: 1px solid var(--divider) !important;
+    border-radius: 14px !important;
+    box-shadow: var(--shadow-soft) !important;
+}
+
+/* ==================== 连接页表格 ==================== */
+.MuiDataGrid-root, .MuiDataGrid-columnHeaders,
+.base-container table thead tr {
+    background-color: hsl(var(--heroui-content2)) !important;
+}
+.base-container table thead th { background: transparent !important; }
+.MuiDataGridVariables-583896634, .MuiDataGridVariables-2433827283, .MuiDataGrid-root {
+    --DataGrid-t-color-background-base: transparent !important;
+    --DataGrid-t-header-background-base: transparent !important;
+}
+
+/* ==================== 滚动条 ==================== */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(var(--heroui-default-400)) !important; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--heroui-default-500)) !important; }
+* { scrollbar-width: thin; scrollbar-color: hsl(var(--heroui-default-400)) transparent; }
+
+/* ==================== 首页统计小卡（哈希保留，色值改走色板） ==================== */
+.css-1mr7979, .css-1pelo83, .css-3gvznh, .css-qyf77w,
+.css-1unmb9x, .css-um6u34 {
+    background-color: hsl(var(--heroui-content1)) !important;
+    border: 1px solid var(--divider) !important;
+    border-radius: 14px !important;
+    box-shadow: var(--shadow-soft) !important;
+}
+
+/* ==================== 通用 ==================== */
+* { outline: none !important; }
+.MuiListSubheader-root { background-color: transparent !important; }
+.MuiDivider-root { border-color: var(--divider) !important; }
+hr { border-color: var(--divider) !important; }
+/* Win10 窗口外框细边，与 1px 细边框语言统一 */
+.layout { border: 1px solid var(--divider) !important; }
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+}
+
+/* ============================================================
+   v2 修复说明（针对实机截图的白底白字问题）
+   原因：v2.5.10 会把 CSS 注入包进 @scope 作用域（初音版因为自带
+   @keyframes 顶层规则，被判定为“不可包裹”而走了全局注入，所以没事；
+   v1 宁静灰没有 @keyframes，被 @scope 包裹后，写在 [data-theme] 上
+   的变量块匹配不到根元素，整套色板变量失效，界面退回软件默认调色板，
+   再叠上主题设置里为深色锁定的近白色文本色，切到浅色就白底白字）。
+   修复：① 变量改挂 :root 并用根元素属性选择器覆盖（见文件头）；
+        ② 本段加入一个真实使用的 @keyframes 顶层规则，按 v2.5.10 的
+           注入逻辑，含顶层 @keyframes 的 CSS 会改为全局注入，
+           与初音版走同一条已验证可行的路径。
+   ============================================================ */
+@keyframes serene-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+.base-content { animation: serene-fade-in 0.25s ease !important; }
+
+/* 非 Typography 的裸文本兜底色（流量区、卡片里的 span 等） */
+.base-content, .the-traffic { color: hsl(var(--heroui-foreground)); }
+.MuiPaper-root span, .MuiPaper-root div { color: inherit; }
+.MuiInputBase-input, .MuiFormLabel-root, .MuiInputLabel-root {
+    color: hsl(var(--heroui-foreground)) !important;
+}
+::placeholder { color: hsl(var(--heroui-foreground) / 0.45) !important; }
+
+/* ============================================================
+   v3 修复：浅色模式侧边栏发黑、浅色弹窗按钮看不见
+   本段关键表面全部改用“字面色值”（不再经过 CSS 变量），
+   并同时写 :root 属性式与普通祖先式两种选择器，任一命中即可。
+   ============================================================ */
+
+/* ---- 浅色：左侧边栏整列（含子层）刷回原版侧边渐变 ---- */
+:root[data-theme="light"] .layout-content__left,
+:root[data-mui-color-scheme="light"] .layout-content__left,
+[data-theme="light"] .layout-content__left {
+    background: linear-gradient(135deg, hsl(210, 10%, 85%) 0%, hsl(210, 10%, 92%) 100%) !important;
+}
+:root[data-theme="light"] .layout-content__left .the-logo,
+:root[data-mui-color-scheme="light"] .layout-content__left .the-logo,
+[data-theme="light"] .layout-content__left .the-logo {
+    background-color: hsl(200, 10%, 92%) !important;
+}
+/* 浅色侧边栏文字/图标：深灰（此前是深色压深底，看不见） */
+:root[data-theme="light"] .layout-content__left .MuiTypography-root,
+:root[data-theme="light"] .layout-content__left .MuiListItemText-root,
+:root[data-theme="light"] .layout-content__left .MuiSvgIcon-root,
+[data-theme="light"] .layout-content__left .MuiTypography-root,
+[data-theme="light"] .layout-content__left .MuiSvgIcon-root {
+    color: hsl(200, 10%, 30%) !important;
+    fill: hsl(200, 10%, 30%) !important;
+}
+/* 浅色侧边栏里选中的菜单保持渐变底+白字 */
+:root[data-theme="light"] .layout-content__left .Mui-selected .MuiTypography-root,
+:root[data-theme="light"] .layout-content__left .Mui-selected .MuiSvgIcon-root,
+[data-theme="light"] .layout-content__left .Mui-selected .MuiTypography-root,
+[data-theme="light"] .layout-content__left .Mui-selected .MuiSvgIcon-root {
+    color: #fff !important;
+    fill: #fff !important;
+}
+
+/* ---- 弹窗：纸面色用字面值，杜绝半透明/串色 ---- */
+:root[data-theme="light"] .MuiDialog-paper,
+:root[data-mui-color-scheme="light"] .MuiDialog-paper,
+[data-theme="light"] .MuiDialog-paper {
+    background-color: hsl(200, 10%, 95%) !important;
+    background-image: none !important;
+    opacity: 1 !important;
+}
+:root[data-theme="dark"] .MuiDialog-paper,
+:root[data-mui-color-scheme="dark"] .MuiDialog-paper,
+[data-theme="dark"] .MuiDialog-paper {
+    background-color: hsl(210, 10%, 20%) !important;
+    background-image: none !important;
+    opacity: 1 !important;
+}
+
+/* ---- 弹窗按钮：浅色下文字按钮深灰、主按钮渐变白字，强制可见 ---- */
+:root[data-theme="light"] .MuiDialog-paper .MuiButton-text,
+:root[data-theme="light"] .MuiDialogActions-root .MuiButton-text,
+[data-theme="light"] .MuiDialog-paper .MuiButton-text,
+[data-theme="light"] .MuiDialogActions-root .MuiButton-text {
+    color: hsl(200, 10%, 30%) !important;
+    font-weight: 600 !important;
+}
+:root[data-theme="light"] .MuiDialog-paper .MuiButton-outlined,
+[data-theme="light"] .MuiDialog-paper .MuiButton-outlined {
+    color: hsl(200, 10%, 30%) !important;
+    border: 1px solid hsl(200, 10%, 80%) !important;
+    font-weight: 600 !important;
+}
+.MuiDialog-paper .MuiButton-contained,
+.MuiDialogActions-root .MuiButton-contained {
+    background: linear-gradient(135deg, hsl(210, 15%, 55%) 0%, hsl(210, 15%, 48%) 100%) !important;
+    color: #fff !important;
+    font-weight: 600 !important;
+    opacity: 1 !important;
+}
+:root[data-theme="dark"] .MuiDialog-paper .MuiButton-text,
+[data-theme="dark"] .MuiDialog-paper .MuiButton-text {
+    color: hsl(210, 10%, 85%) !important;
+    font-weight: 600 !important;
+}
+/* 弹窗内标题/标签文字跟随模式，避免被调色板残留值带偏 */
+:root[data-theme="light"] .MuiDialog-paper .MuiTypography-root,
+[data-theme="light"] .MuiDialog-paper .MuiTypography-root {
+    color: hsl(200, 10%, 30%) !important;
+}
+:root[data-theme="dark"] .MuiDialog-paper .MuiTypography-root,
+[data-theme="dark"] .MuiDialog-paper .MuiTypography-root {
+    color: hsl(210, 10%, 85%) !important;
+}
+/* 弹窗内输入框（主题设置里的色值输入框等）底色与文字 */
+:root[data-theme="light"] .MuiDialog-paper .MuiOutlinedInput-root,
+[data-theme="light"] .MuiDialog-paper .MuiOutlinedInput-root {
+    background-color: hsl(200, 10%, 92%) !important;
+}
+:root[data-theme="light"] .MuiDialog-paper .MuiOutlinedInput-input,
+[data-theme="light"] .MuiDialog-paper .MuiOutlinedInput-input {
+    color: hsl(200, 10%, 30%) !important;
+}
+
+/* ============================================================
+   v4 终版策略：模式判断多路并联，不再单押一种标记
+   依据：软件切换模式时会调用 appWindow.setTheme() 同步原生窗口主题，
+   WebView2 的 prefers-color-scheme 会随之改变——这条路不依赖任何
+   DOM 属性。同时保留 [data-theme] 裸选择器（变量定义在标记元素本身，
+   向下继承到全部子元素）与字面色值规则，三路任一命中即可。
+   ============================================================ */
+
+/* 路一：系统配色媒体查询（跟随窗口主题，最可靠的一路） */
+@media (prefers-color-scheme: light) {
+    :root {
+        --heroui-content1: 200 10% 95%;
+        --heroui-content2: 200 10% 92%;
+        --heroui-content3: 200 10% 90%;
+        --heroui-content4: 200 10% 85%;
+        --heroui-default: 200 10% 85%;
+        --heroui-default-100: 200 10% 95%;
+        --heroui-default-200: 200 10% 88%;
+        --heroui-default-300: 200 10% 80%;
+        --heroui-default-400: 200 10% 75%;
+        --heroui-default-500: 200 10% 65%;
+        --heroui-foreground: 200 10% 30%;
+        --heroui-background: 210 15% 95%;
+        --custom-primary-background: linear-gradient(135deg, hsl(210, 15%, 65%) 0%, hsl(210, 15%, 60%) 100%);
+        --custom-main-background: hsl(210, 10%, 92%);
+        --custom-side-background: linear-gradient(135deg, hsl(210, 10%, 85%) 0%, hsl(210, 10%, 92%) 100%);
+        --divider: rgba(69, 79, 87, 0.12);
+    }
+    .layout { background: hsl(210, 10%, 92%) !important; }
+    .layout-content__left { background: linear-gradient(135deg, hsl(210, 10%, 85%) 0%, hsl(210, 10%, 92%) 100%) !important; }
+    .MuiPaper-root { background-color: hsl(200, 10%, 95%) !important; }
+    .MuiDialog-paper { background-color: hsl(200, 10%, 95%) !important; background-image: none !important; opacity: 1 !important; }
+    .MuiDialog-paper .MuiButton-text, .MuiDialogActions-root .MuiButton-text {
+        color: hsl(200, 10%, 30%) !important; font-weight: 600 !important;
+    }
+    .MuiDialog-paper .MuiTypography-root { color: hsl(200, 10%, 30%) !important; }
+    .layout-content__left .MuiTypography-root,
+    .layout-content__left .MuiListItemText-root,
+    .layout-content__left .MuiSvgIcon-root {
+        color: hsl(200, 10%, 30%) !important; fill: hsl(200, 10%, 30%) !important;
+    }
+    .layout-content__left .Mui-selected .MuiTypography-root,
+    .layout-content__left .Mui-selected .MuiSvgIcon-root {
+        color: #fff !important; fill: #fff !important;
+    }
+}
+
+/* 路二（补强）：浅色关键表面字面值，[data-theme] 祖先式（v3 已验证弹窗一路可命中） */
+[data-theme="light"] .layout { background: hsl(210, 10%, 92%) !important; }
+[data-theme="light"] .MuiPaper-root { background-color: hsl(200, 10%, 95%) !important; }
+[data-theme="light"] .the-traffic > div { background-color: hsl(200, 10%, 95%) !important; border: 1px solid rgba(69, 79, 87, 0.12) !important; }
+/* 侧栏内层子元素一律透明，让侧栏渐变透出来（防止内层盒子自带深底盖住） */
+[data-theme="light"] .layout-content__left > .MuiBox-root,
+[data-theme="light"] .layout-content__left > div {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+@media (prefers-color-scheme: light) {
+    .layout-content__left > .MuiBox-root,
+    .layout-content__left > div {
+        background: transparent !important;
+        background-color: transparent !important;
+    }
+    .the-traffic > div { background-color: hsl(200, 10%, 95%) !important; }
+}
