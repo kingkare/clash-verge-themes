@@ -1,0 +1,821 @@
+/*
+ * Clash Verge 浅色主题 - 现代简洁风
+ * 字体: Mapple Mono NF CN
+ * 作者: Gemini
+ * 版本: 2.7 (完整个性化版)
+ */
+
+/* ==========================================================================
+   -- 全局样式与字体 --
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
+
+:root {
+    --background-primary: #F7F9FC;
+    /* 主背景色 */
+    --background-secondary: #FFFFFF;
+    /* 卡片等元素的背景色 */
+    --background-tertiary: #F0F4F8;
+    /* 第三层背景，用于标签等 */
+    --text-primary: #2C3E50;
+    /* 主要文字颜色 */
+    --text-primary-on-dark: #FFFFFF;
+    /* 深色背景上的主要文字颜色 */
+    --text-secondary: #5A6A7B;
+    /* 次要文字颜色 */
+    --text-secondary-on-dark: #E0E0E0;
+    /* 深色背景上的次要文字颜色 */
+    --text-tertiary: #8A9BAB;
+    /* 辅助性文字颜色 */
+    --accent-primary: #007AFF;
+    /* 主题强调色 (蓝色) */
+    --accent-secondary: #EBF5FF;
+    /* 强调色的浅色版，用于悬浮状态 */
+    --border-color: #EAECEF;
+    /* 边框颜色 */
+    --shadow-color: rgba(44, 62, 80, 0.08);
+    /* 阴影颜色 */
+    --success-color: #2ECC71;
+    /* 成功/高延迟颜色 (绿色) */
+    --warning-color: #F39C12;
+    /* 警告/中延迟颜色 (黄色) */
+    --error-color: #E74C3C;
+    /* 错误/低延迟颜色 (红色) */
+    --original-background-waves: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3e%3cpath fill='%23f7f9fc' fill-opacity='1' d='M0,192L48,176C96,160,192,128,288,133.3C384,139,480,181,576,181.3C672,181,768,139,864,117.3C960,96,1056,96,1152,112C1248,128,1344,160,1392,176L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3e%3c/path%3e%3cpath fill='%23e0e7ff' fill-opacity='0.7' d='M0,256L48,245.3C96,235,192,213,288,202.7C384,192,480,192,576,208C672,224,768,256,864,261.3C960,267,1056,245,1152,218.7C1248,192,1344,160,1392,144L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3e%3c/path%3e%3c/svg%3e");
+    /* 默认波纹背景 */
+}
+
+body,
+.MuiTypography-root {
+    font-family: "Mapple Mono NF CN", "Noto Sans SC", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   -- 主体布局 --
+   ========================================================================== */
+.layout {
+    background-color: var(--background-primary) !important;
+    transition: all 0.3s ease;
+}
+
+.layout__left {
+    background-color: var(--background-secondary) !important;
+    border-right: 1px solid var(--border-color) !important;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.03);
+}
+
+.layout__right {
+    background-color: var(--background-primary);
+}
+
+.the-content .base-page {
+    padding: 0;
+    position: relative;
+}
+
+/* ==========================================================================
+   -- 左侧边栏：菜单与Logo --
+   ========================================================================== */
+.the-logo {
+    padding: 12px 16px !important;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.the-menu .MuiListItemButton-root {
+    margin: 4px 8px !important;
+    border-radius: 8px !important;
+    transition: all 0.2s ease-in-out !important;
+}
+
+.the-menu .MuiListItemButton-root:hover {
+    background-color: var(--accent-secondary) !important;
+    color: var(--accent-primary) !important;
+}
+
+.the-menu .MuiListItemButton-root:hover .MuiListItemIcon-root svg {
+    transform: scale(1.1);
+}
+
+.the-menu .MuiListItemButton-root.Mui-selected {
+    background-color: var(--accent-primary) !important;
+    color: white !important;
+    box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+}
+
+.the-menu .MuiListItemButton-root.Mui-selected .MuiListItemIcon-root svg,
+.the-menu .MuiListItemButton-root.Mui-selected .MuiListItemText-primary {
+    color: white !important;
+}
+
+.MuiListItemIcon-root svg {
+    transition: all 0.2s ease-in-out;
+}
+
+/* ==========================================================================
+   -- 主内容区域 --
+   ========================================================================== */
+.base-content {
+    padding: 12px 16px !important;
+    box-sizing: border-box !important;
+}
+
+.page-enter-done>.base-container>section>.base-content {
+    padding-top: 8px !important;
+}
+
+/* ==========================================================================
+   -- 代理组页面 (通用样式) --
+   ========================================================================== */
+
+
+/* ==========================================================================
+   -- 代理组列表 (通用样式) --
+   ========================================================================== */
+div[data-testid="virtuoso-item-list"] {
+    display: block;
+}
+
+.MuiButtonBase-root.MuiListItemButton-root.css-ulr2qx {
+    flex-direction: row !important;
+    align-items: center !important;
+    padding: 12px 16px !important;
+    height: auto !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px !important;
+    background-color: var(--background-secondary) !important;
+    transition: all 0.2s ease-in-out !important;
+    box-shadow: var(--shadow-color) 0px 2px 5px !important;
+    width: 100% !important;
+    margin: 0 0 10px 0 !important;
+    position: relative;
+    overflow: hidden;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+.MuiButtonBase-root.MuiListItemButton-root[data-testid="virtuoso-item-list"]>div:hover {
+    border-color: var(--accent-primary) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 122, 255, 0.1) !important;
+}
+
+.MuiListItemButton-root.css-ulr2qx img {
+    width: 32px !important;
+    height: 32px !important;
+    margin: 0 12px 0 0 !important;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+.MuiListItemButton-root.css-ulr2qx .MuiListItemText-root {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.MuiListItemText-primary span.css-3968q3 {
+    font-size: 1.5em !important;
+    font-weight: 700 !important;
+    color: var(--text-primary) !important;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+}
+
+.MuiListItemText-secondary .css-12bu81k {
+    font-size: 12px !important;
+    color: var(--accent-primary) !important;
+    font-weight: 500 !important;
+    background-color: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(2px);
+    border-radius: 4px;
+    padding: 1px 5px;
+}
+
+/* ==========================================================================
+   -- 代理组列表 (34 款柔和且图案丰富的个性化背景) --
+   -- 作者: Gemini (v3.3 - 虚拟化最终修复版)
+   ========================================================================== */
+
+/*
+ * 说明:
+ * 解决了因“列表虚拟化”技术导致滚动时样式错乱的问题。
+ * 选择器从 :nth-child(n) 更换为 [data-item-index="n"]，
+ * 将样式与列表项的实际数据索引绑定，而非与循环利用的 div 元素的物理位置绑定。
+ * 注意：data-item-index 是从 0 开始计数的。
+*/
+
+/* 1. 柔光沙滩 (第 1 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="0"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='10' height='10' viewBox='0 0 10 10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h10v1H0zM0 9h10v1H0z' fill-opacity='.08' fill='%23000'/%3E%3C/svg%3E"),
+        linear-gradient(135deg, rgba(255, 126, 95, 0.7), rgba(254, 180, 123, 0.7)) !important;
+    background-size: 10px 10px, auto !important;
+}
+
+/* 2. 静谧湖蓝 (第 2 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="1"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='8' height='8' viewBox='0 0 8 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 2v4h4V2H2zm1 1h2v2H3V3z' fill-opacity='.1' fill='%23fff'/%3E%3C/svg%3E"),
+        linear-gradient(135deg, rgba(0, 198, 255, 0.7), rgba(0, 114, 255, 0.7)) !important;
+    background-size: 8px 8px, auto !important;
+}
+
+/* 3. 浅紫星夜 (第 3 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="2"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='5' height='5' viewBox='0 0 5 5' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 0L0 2h5L3 0zm-2 3h5v2H0z' fill-opacity='.05' fill='%23000'/%3E%3C/svg%3E"),
+        linear-gradient(135deg, rgba(78, 84, 200, 0.7), rgba(143, 148, 251, 0.7)) !important;
+    background-size: 5px 5px, auto !important;
+}
+
+/* 4. 柔和草地 (第 4 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="3"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0L6 6zm0 6L6 0z' fill-opacity='.07' fill='%23000'/%3E%3C/svg%3E"),
+        linear-gradient(135deg, rgba(86, 171, 47, 0.7), rgba(168, 224, 99, 0.7)) !important;
+    background-size: 6px 6px, auto !important;
+}
+
+/* 5. 淡粉晨曦 (第 5 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="4"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='4' height='4' viewBox='0 0 4 4' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h2v2H0zM2 2h2v2H2z' fill-opacity='.15' fill='%23fff'/%3E%3C/svg%3E"),
+        linear-gradient(135deg, rgba(229, 93, 135, 0.7), rgba(95, 195, 228, 0.7)) !important;
+    background-size: 4px 4px, auto !important;
+}
+
+/* 6. 浅紫电波 (第 6 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="5"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='7' height='7' viewBox='0 0 7 7' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3.5L3.5 0 7 3.5 3.5 7z' fill-opacity='.06' fill='%23000'/%3E%3C/svg%3E"),
+        linear-gradient(to right, rgba(142, 45, 226, 0.7), rgba(74, 0, 224, 0.7)) !important;
+    background-size: 7px 7px, auto !important;
+}
+
+/* 7. 暖阳余晖 (第 7 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="6"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='9' height='9' viewBox='0 0 9 9' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 4.5h9v.5H0zM4 0h.5v9H4z' fill-opacity='.09' fill='%23fff'/%3E%3C/svg%3E"),
+        linear-gradient(to right, rgba(241, 39, 17, 0.7), rgba(245, 175, 25, 0.7)) !important;
+    background-size: 9px 9px, auto !important;
+}
+
+/* 8. 柔莓之夏 (第 8 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="7"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='3' height='3' viewBox='0 0 3 3' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2z' fill-opacity='.2' fill='%23fff'/%3E%3C/svg%3E"),
+        linear-gradient(to right, rgba(255, 65, 108, 0.7), rgba(255, 75, 43, 0.7)) !important;
+    background-size: 3px 3px, auto !important;
+}
+
+/* 9. 浅色极光 (第 9 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="8"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='11' height='11' viewBox='0 0 11 11' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 5.5l5.5-5.5L11 5.5 5.5 11z' fill-opacity='.04' fill='%23000'/%3E%3C/svg%3E"),
+        linear-gradient(to right, rgba(127, 127, 213, 0.7), rgba(134, 168, 231, 0.7), rgba(145, 234, 228, 0.7)) !important;
+    background-size: 11px 11px, auto !important;
+}
+
+/* 10. 淡金海岸 (第 10 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="9"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 12 12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 6h12v1H0z' fill-opacity='.1' fill='%23fff'/%3E%3C/svg%3E"),
+        linear-gradient(to right, rgba(253, 200, 48, 0.7), rgba(243, 115, 53, 0.7)) !important;
+    background-size: 12px 12px, auto !important;
+}
+
+/* 11. 淡蓝格点 (第 11 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="10"]>.css-ulr2qx {
+    background-color: rgba(42, 58, 100, 0.7) !important;
+    background-image: linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px) !important;
+    background-size: 20px 20px, 20px 20px !important;
+}
+
+/* 12. 柔粉波点 (第 12 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="11"]>.css-ulr2qx {
+    background-color: rgba(255, 123, 172, 0.7) !important;
+    background-image: radial-gradient(rgba(255, 255, 255, .15) 2px, transparent 2px) !important;
+    background-size: 15px 15px !important;
+}
+
+/* 13. 浅灰编织 (第 13 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="12"]>.css-ulr2qx {
+    background-color: rgba(46, 46, 46, 0.7) !important;
+    background-image: linear-gradient(135deg, rgba(68, 68, 68, 0.7) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(68, 68, 68, 0.7) 25%, transparent 25%),
+        linear-gradient(45deg, rgba(68, 68, 68, 0.7) 25%, transparent 25%),
+        linear-gradient(315deg, rgba(68, 68, 68, 0.7) 25%, rgba(46, 46, 46, 0.7) 25%) !important;
+    background-size: 10px 10px, 10px 10px, 10px 10px, 10px 10px !important;
+}
+
+/* 14. 淡橙条纹 (第 14 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="13"]>.css-ulr2qx {
+    background-image: repeating-linear-gradient(45deg, rgba(255, 154, 68, 0.7), rgba(255, 154, 68, 0.7) 10px, rgba(255, 184, 108, 0.7) 10px, rgba(255, 184, 108, 0.7) 20px) !important;
+}
+
+/* 15. 柔和数字 (第 15 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="14"]>.css-ulr2qx {
+    background-color: rgba(13, 2, 33, 0.7) !important;
+    background-image: radial-gradient(rgba(45, 226, 230, 0.3) 5%, transparent 10%),
+        radial-gradient(rgba(249, 87, 56, 0.3) 5%, transparent 10%) !important;
+    background-position: 0 0, 30px 30px !important;
+    background-size: 60px 60px, 60px 60px !important;
+}
+
+/* 16. 浅绿之梦 (第 16 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="15"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='4' height='4' viewBox='0 0 4 4' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 2L2 0 4 2 2 4z' fill-opacity='.1' fill='%23fff'/%3E%3C/svg%3E"),
+        linear-gradient(135deg, rgba(0, 77, 64, 0.7), rgba(0, 150, 136, 0.7)) !important;
+    background-size: 4px 4px, auto !important;
+}
+
+/* 17. 温柔之吻 (第 17 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="16"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='5' height='5' viewBox='0 0 5 5' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h5v1H0zM0 2h5v1H0zM0 4h5v1H0z' fill-opacity='.05' fill='%23fff'/%3E%3C/svg%3E"),
+        linear-gradient(135deg, rgba(255, 138, 128, 0.7), rgba(255, 82, 82, 0.7)) !important;
+    background-size: 5px 5px, auto !important;
+}
+
+/* 18. 浅海迷航 (第 18 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="17"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1h1v1H1zM4 4h1v1H4zM1 4h1v1H1zM4 1h1v1H4z' fill-opacity='.12' fill='%23fff'/%3E%3C/svg%3E"),
+        radial-gradient(circle, rgba(29, 43, 100, 0.7), rgba(248, 205, 218, 0.7)) !important;
+    background-size: 6px 6px, auto !important;
+}
+
+/* 19. 淡雅抹茶 (第 19 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="18"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='7' height='7' viewBox='0 0 7 7' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0l7 7zm7 0L0 7z' fill-opacity='.08' fill='%23000'/%3E%3C/svg%3E"),
+        linear-gradient(to top, rgba(193, 223, 196, 0.7), rgba(222, 236, 221, 0.7)) !important;
+    background-size: 7px 7px, auto !important;
+}
+
+/* 20. 柔金光泽 (第 20 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="19"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='8' height='8' viewBox='0 0 8 8' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='4' cy='4' r='1' fill-opacity='.1' fill='%23fff'/%3E%3C/svg%3E"),
+        linear-gradient(135deg, rgba(218, 165, 32, 0.7), rgba(240, 230, 140, 0.7)) !important;
+    background-size: 8px 8px, auto !important;
+}
+
+/* 21. 浅邃星云 (第 21 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="20"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='9' height='9' viewBox='0 0 9 9' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h9v2H0zM0 7h9v2H0zM0 3h2v3H0zM7 3h2v3H7z' fill-opacity='.06' fill='%23fff'/%3E%3C/svg%3E"),
+        radial-gradient(ellipse at bottom, rgba(27, 39, 53, 0.7) 0%, rgba(9, 10, 15, 0.7) 100%) !important;
+    background-size: 9px 9px, auto !important;
+}
+
+/* 22. 淡蓝薄雾 (第 22 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="21"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='10' height='10' viewBox='0 0 10 10' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='5' cy='5' r='2' fill-opacity='.07' fill='%23000'/%3E%3C/svg%3E"),
+        linear-gradient(-20deg, rgba(183, 33, 255, 0.7) 0%, rgba(33, 212, 253, 0.7) 100%) !important;
+    background-size: 10px 10px, auto !important;
+}
+
+/* 23. 柔和桑巴 (第 23 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="22"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='3' height='3' viewBox='0 0 3 3' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 1.5h3v.5H0zM1 0v3h.5V0z' fill-opacity='.2' fill='%23000'/%3E%3C/svg%3E"),
+        linear-gradient(to top, rgba(247, 151, 30, 0.7), rgba(255, 210, 0, 0.7)) !important;
+    background-size: 3px 3px, auto !important;
+}
+
+/* 24. 淡蓝宁静 (第 24 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="23"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='4' height='4' viewBox='0 0 4 4' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0l4 4zm4 0L0 4z' fill-opacity='.15' fill='%23000'/%3E%3C/svg%3E"),
+        linear-gradient(to top, rgba(72, 198, 239, 0.7) 0%, rgba(111, 134, 214, 0.7) 100%) !important;
+    background-size: 4px 4px, auto !important;
+}
+
+/* 25. 淡彩糖果 (第 25 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="24"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='5' height='5' viewBox='0 0 5 5' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='1' height='1' fill-opacity='.1' fill='%23fff'/%3E%3Crect x='2' y='2' width='1' height='1' fill-opacity='.1' fill='%23fff'/%3E%3Crect x='4' y='4' width='1' height='1' fill-opacity='.1' fill='%23fff'/%3E%3Crect x='1' y='3' width='1' height='1' fill-opacity='.1' fill='%23fff'/%3E%3Crect x='3' y='1' width='1' height='1' fill-opacity='.1' fill='%23fff'/%3E%3C/svg%3E"),
+        linear-gradient(45deg, rgba(255, 110, 127, 0.7), rgba(191, 233, 255, 0.7)) !important;
+    background-size: 5px 5px, auto !important;
+}
+
+/* 26. 柔光光碟 (第 26 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="25"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h6v6H0z' fill='none' stroke-opacity='.05' stroke='%23000'/%3E%3C/svg%3E"),
+        conic-gradient(from 180deg at 50% 50%, rgba(255, 0, 0, 0.5), rgba(255, 0, 255, 0.5), rgba(0, 0, 255, 0.5), rgba(0, 255, 255, 0.5), rgba(0, 255, 0, 0.5), rgba(255, 255, 0, 0.5), rgba(255, 0, 0, 0.5)) !important;
+    background-size: 6px 6px, auto !important;
+}
+
+/* 27. 浅灰与深灰 (第 27 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="26"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='7' height='7' viewBox='0 0 7 7' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0l3.5 3.5L0 7zM7 0L3.5 3.5L7 7z' fill-opacity='.1' fill='%23fff'/%3E%3C/svg%3E"),
+        linear-gradient(to bottom right, rgba(67, 67, 67, 0.7), rgba(0, 0, 0, 0.7)) !important;
+    background-size: 7px 7px, auto !important;
+}
+
+/* 28. 淡彩晕染 (第 28 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="27"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='8' height='8' viewBox='0 0 8 8' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='2' height='2' fill-opacity='.05' fill='%23000'/%3E%3Crect x='3' y='3' width='2' height='2' fill-opacity='.05' fill='%23000'/%3E%3Crect x='6' y='6' width='2' height='2' fill-opacity='.05' fill='%23000'/%3E%3Crect x='0' y='3' width='2' height='2' fill-opacity='.05' fill='%23000'/%3E%3Crect x='3' y='6' width='2' height='2' fill-opacity='.05' fill='%23000'/%3E%3Crect x='6' y='0' width='2' height='2' fill-opacity='.05' fill='%23000'/%3E%3C/svg%3E"),
+        radial-gradient(circle, rgba(253, 251, 251, 0.7), rgba(235, 237, 238, 0.7)) !important;
+    background-size: 8px 8px, auto !important;
+}
+
+/* 29. 柔和电波 (第 29 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="28"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='9' height='9' viewBox='0 0 9 9' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='4.5' cy='4.5' r='0.5' fill-opacity='.1' fill='%23fff'/%3E%3C/svg%3E"),
+        linear-gradient(90deg, rgba(22, 160, 133, 0.7), rgba(244, 208, 63, 0.7)) !important;
+    background-size: 9px 9px, auto !important;
+}
+
+/* 30. 淡蓝冰封 (第 30 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="29"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='10' height='10' viewBox='0 0 10 10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0L5 5 0 10zm10 0L5 5 10 10z' fill-opacity='.05' fill='%23000'/%3E%3C/svg%3E"),
+        linear-gradient(135deg, rgba(224, 234, 252, 0.7), rgba(207, 222, 243, 0.7)) !important;
+    background-size: 10px 10px, auto !important;
+}
+
+/* 31. 柔墨金辉 (第 31 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="30"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='11' height='11' viewBox='0 0 11 11' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='1' height='1' fill-opacity='.08' fill='%23fff'/%3E%3Crect x='2' y='2' width='1' height='1' fill-opacity='.08' fill='%23fff'/%3E%3Crect x='4' y='4' width='1' height='1' fill-opacity='.08' fill='%23fff'/%3E%3Crect x='6' y='6' width='1' height='1' fill-opacity='.08' fill='%23fff'/%3E%3Crect x='8' y='8' width='1' height='1' fill-opacity='.08' fill='%23fff'/%3E%3Crect x='10' y='10' width='1' height='1' fill-opacity='.08' fill='%23fff'/%3E%3Crect x='1' y='9' width='1' height='1' fill-opacity='.08' fill='%23fff'/%3E%3Crect x='9' y='1' width='1' height='1' fill-opacity='.08' fill='%23fff'/%3E%3C/svg%3E"),
+        linear-gradient(45deg, rgba(20, 30, 48, 0.7), rgba(36, 59, 85, 0.7)) !important;
+    background-size: 11px 11px, auto !important;
+}
+
+/* 32. 浅珊瑚海 (第 32 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="31"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 12 12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h3v3H0zM4 4h3v3H4zM8 8h3v3H8zM0 9h3v3H0zM9 0h3v3H9z' fill-opacity='.1' fill='%23000'/%3E%3C/svg%3E"),
+        linear-gradient(to right, rgba(170, 255, 248, 0.7), rgba(255, 102, 164, 0.7)) !important;
+    background-size: 12px 12px, auto !important;
+}
+
+/* 33. 淡灰铁道 (第 33 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="32"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='3' height='3' viewBox='0 0 3 3' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h3v1H0zM0 2h3v1H0z' fill-opacity='.2' fill='%23fff'/%3E%3C/svg%3E"),
+        linear-gradient(to right, rgba(35, 37, 38, 0.7), rgba(65, 67, 69, 0.7)) !important;
+    background-size: 3px 3px, auto !important;
+}
+
+/* 34. 柔光复古 (第 34 项) */
+[data-testid="virtuoso-item-list"]>div[data-item-index="33"]>.css-ulr2qx {
+    background-image: url("data:image/svg+xml,%3Csvg width='4' height='4' viewBox='0 0 4 4' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='1' fill-opacity='.15' fill='%23000'/%3E%3C/svg%3E"),
+        linear-gradient(to right, rgba(255, 175, 189, 0.7), rgba(255, 195, 160, 0.7)) !important;
+    background-size: 4px 4px, auto !important;
+}
+
+
+/* ==========================================================================
+   -- 代理节点列表 (展开后) --
+   ========================================================================== */
+.MuiTypography-root.MuiTypography-body2.css-21d5t7 {
+    font-size: 1.1em !important;
+    font-weight: 700 !important;
+    color: var(--text-primary) !important;
+}
+
+.MuiTypography-root.MuiTypography-body2.css-1gfx1ir {
+    font-size: 0.7em !important;
+    color: var(--text-secondary) !important;
+    font-weight: 500 !important;
+}
+
+.MuiBox-root.css-e94t4w .MuiChip-root {
+    border: 1px solid var(--border-color) !important;
+    background-color: var(--background-tertiary) !important;
+    font-weight: 500;
+}
+
+.the-delay.MuiBox-root {
+    font-weight: 1000 !important;
+}
+
+.MuiTypography-root.MuiTypography-body2[style*="color: rgb(34, 184, 115)"] {
+    color: var(--success-color) !important;
+    font-weight: 700 !important;
+}
+
+.MuiTypography-root.MuiTypography-body2[style*="color: rgb(249, 172, 28)"] {
+    color: var(--warning-color) !important;
+    font-weight: 700 !important;
+}
+
+.MuiTypography-root.MuiTypography-body2[style*="color: rgb(238, 8, 8)"] {
+    color: var(--error-color) !important;
+    font-weight: 700 !important;
+}
+
+/* ==========================================================================
+   -- 主页通用卡片与面板 --
+   ========================================================================== */
+.MuiBox-root.css-23cvz {
+    background-color: var(--background-secondary) !important;
+    border-radius: 16px !important;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 12px var(--shadow-color) !important;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.MuiBox-root.css-23cvz:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px var(--shadow-color) !important;
+}
+
+.MuiBox-root.css-rbmxes {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.MuiBox-root.css-1frdjpe {
+    padding: 16px;
+    flex-grow: 1;
+}
+
+h6.MuiTypography-root.css-15wpa34 {
+    color: var(--text-primary);
+    font-weight: 700 !important;
+}
+
+/* ==========================================================================
+   -- 主页特定面板样式 --
+   ========================================================================== */
+.MuiStack-root.css-csffzd,
+.MuiStack-root.css-9jay18 {
+    color: var(--text-secondary);
+}
+
+.MuiBox-root.css-10rvbm3,
+.MuiTypography-root.css-1k220ox {
+    color: var(--text-primary);
+    font-weight: 500 !important;
+}
+
+.MuiLinearProgress-root {
+    height: 6px !important;
+    border-radius: 3px;
+    background-color: var(--border-color) !important;
+}
+
+.MuiLinearProgress-bar {
+    background-color: var(--accent-primary) !important;
+}
+
+.MuiPaper-root.css-1cht9dg {
+    background-color: var(--accent-secondary) !important;
+    border: 1px solid var(--accent-primary) !important;
+    color: var(--accent-primary) !important;
+    box-shadow: 0 2px 8px rgba(0, 122, 255, 0.2) !important;
+}
+
+.MuiPaper-root.css-buo882,
+.MuiPaper-root.css-1woqkq7 {
+    background-color: var(--background-tertiary) !important;
+    border: 1px solid transparent !important;
+    transition: all 0.2s ease;
+}
+
+.MuiPaper-root.css-buo882:hover {
+    border-color: #bdc3c7;
+}
+
+.MuiSwitch-track {
+    background-color: #bdc3c7 !important;
+    opacity: 1 !important;
+}
+
+.MuiSwitch-switchBase.Mui-checked {
+    color: white !important;
+}
+
+.MuiSwitch-switchBase.Mui-checked+.MuiSwitch-track {
+    background-color: var(--success-color) !important;
+    opacity: 1 !important;
+}
+
+.MuiBox-root.css-ehj8cx {
+    padding: 12px;
+    text-align: center;
+}
+
+.MuiBox-root.css-ehj8cx img {
+    height: 32px !important;
+    width: 32px !important;
+    margin-bottom: 8px;
+}
+
+.MuiBox-root.css-ehj8cx .MuiBox-root.css-1l4w6pd {
+    font-size: 12px;
+    color: var(--text-primary);
+}
+
+.the-check.MuiBox-root {
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--accent-primary);
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   -- 通用组件与杂项 --
+   ========================================================================== */
+p.MuiTypography-root,
+span.MuiTypography-root {
+    font-family: "Mapple Mono NF CN", "Noto Sans SC", sans-serif !important;
+}
+
+.MuiDivider-root {
+    border-color: var(--border-color) !important;
+}
+
+.MuiButton-root,
+.MuiIconButton-root {
+    border-radius: 8px !important;
+    text-transform: none !important;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #bdc3c7;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #95a5a6;
+}
+
+/* ==========================================================================
+   -- 代理页面：字母快速滚动条 --
+   ========================================================================== */
+.MuiBox-root.css-m60gyu {
+    position: absolute !important;
+    top: 10px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: auto !important;
+    max-width: calc(100% - 32px);
+    height: auto !important;
+    max-height: none !important;
+    background-color: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    border-radius: 12px !important;
+    padding: 8px 16px !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1) !important;
+    z-index: 100;
+}
+
+.scroll-container .letter-container {
+    display: flex;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 10px;
+}
+
+.scroll-container .letter {
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.scroll-container .letter:hover {
+    background-color: var(--accent-secondary);
+    color: var(--accent-primary);
+}
+
+/*
+  ===================================================================
+  美化 MuiButtonGroup (css-rvzrp6)
+  ===================================================================
+ */
+
+/*
+  1. 拆解按钮组并设置间距
+  我们使用 'gap' 属性来创建按钮间的空隙，这是最现代的做法。
+ */
+.MuiButtonGroup-root.css-rvzrp6 {
+    gap: 12px;
+    /* 设置您想要的按钮间距，例如 12px */
+}
+
+/*
+  2. 覆盖按钮组对单个按钮的样式修改
+  MUI ButtonGroup 会移除相邻按钮的边框和部分圆角。
+  我们必须将它们强制恢复，让每个按钮都看起来是独立的。
+ */
+.MuiButtonGroup-root.css-rvzrp6 .MuiButtonBase-root {
+    /* 强制恢复每个按钮的边框，!important 在这里是必要的 */
+    border: 1px solid #d0d7de !important;
+
+    /* 强制恢复每个按钮四周的圆角 */
+    border-radius: 8px !important;
+    /* 确保没有奇怪的负边距影响布局 */
+    margin: 0 !important;
+}
+
+
+/*
+  3. 按钮通用美化 (基础样式)
+  现在按钮已经独立了，我们可以对它们进行统一的美化。
+ */
+.MuiButtonGroup-root.css-rvzrp6 .MuiButtonBase-root {
+    font-weight: 500;
+    text-transform: none;
+    /* 取消MUI默认的大写转换 */
+    box-shadow: 0 1px 2px rgba(27, 31, 36, 0.07);
+    transition: all 0.2s cubic-bezier(0.3, 0, 0.5, 1);
+}
+
+/*
+  4. 交互效果 (悬停与点击)
+ */
+.MuiButtonGroup-root.css-rvzrp6 .MuiButtonBase-root:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(27, 31, 36, 0.1);
+    border-color: #0969da !important;
+    /* 悬停时边框变色 */
+    color: #0969da;
+    /* 文本变色 */
+}
+
+.MuiButtonGroup-root.css-rvzrp6 .MuiButtonBase-root:active {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(27, 31, 36, 0.1);
+}
+
+
+/*
+  5. '选中'状态的按钮样式 (MuiButton-contained)
+  您的第一个按钮是'contained'类型，通常代表当前激活或选中的状态。
+  我们让它有更强的视觉表现。
+ */
+.MuiButtonGroup-root.css-rvzrp6 .MuiButton-contained {
+    background-color: #0969da !important;
+    /* 主题蓝色 */
+    color: white !important;
+    border-color: #0969da !important;
+    box-shadow: 0 3px 6px rgba(9, 105, 218, 0.2);
+}
+
+.MuiButtonGroup-root.css-rvzrp6 .MuiButton-contained:hover {
+    background-color: #0a7aff !important;
+    /* 悬停时颜色更亮 */
+    border-color: #0a7aff !important;
+    box-shadow: 0 6px 12px rgba(9, 105, 218, 0.3);
+}
+
+/*
+  ===================================================================
+  美化 MuiButtonGroup (css-1oaarl2)
+  =================================================================== */
+/*
+  1. 拆解按钮组并设置间距
+  我们使用 'gap' 属性来创建按钮间的空隙，这是最现代的做法。
+ */
+.MuiButtonGroup-root.css-1oaarl2 {
+    gap: 12px;
+    /* 设置您想要的按钮间距，例如 12px */
+}
+
+/*
+  2. 覆盖按钮组对单个按钮的样式修改
+  MUI ButtonGroup 会移除相邻按钮的边框和部分圆角。
+  我们必须将它们强制恢复，让每个按钮都看起来是独立的。
+ */
+.MuiButtonGroup-root.css-1oaarl2 .MuiButtonBase-root {
+    /* 强制恢复每个按钮的边框，!important 在这里是必要的 */
+    border: 1px solid #d0d7de !important;
+
+    /* 强制恢复每个按钮四周的圆角 */
+    border-radius: 8px !important;
+    /* 确保没有奇怪的负边距影响布局 */
+    margin: 0 !important;
+}
+
+
+/*
+  3. 按钮通用美化 (基础样式)
+  现在按钮已经独立了，我们可以对它们进行统一的美化。
+ */
+.MuiButtonGroup-root.css-1oaarl2 .MuiButtonBase-root {
+    font-weight: 500;
+    text-transform: none;
+    /* 取消MUI默认的大写转换 */
+    box-shadow: 0 1px 2px rgba(27, 31, 36, 0.07);
+    transition: all 0.2s cubic-bezier(0.3, 0, 0.5, 1);
+}
+
+/*
+  4. 交互效果 (悬停与点击)
+ */
+.MuiButtonGroup-root.css-1oaarl2 .MuiButtonBase-root:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(27, 31, 36, 0.1);
+    border-color: #0969da !important;
+    /* 悬停时边框变色 */
+    color: #0969da;
+    /* 文本变色 */
+}
+
+.MuiButtonGroup-root.css-1oaarl2 .MuiButtonBase-root:active {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(27, 31, 36, 0.1);
+}
+
