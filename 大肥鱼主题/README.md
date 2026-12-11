@@ -33,7 +33,7 @@
 大肥鱼主题/
 ├── README.md                                  # 本说明文件
 ├── background.png                             # 背景原图（1353 × 1163）
-└── dafeiyu-clash-verge-win10-v2.5.10-v2.css    # 主题 CSS（已内嵌压缩版背景图）
+└── dafeiyu-clash-verge-win10-v2.5.10-v3.css    # 主题 CSS（已内嵌压缩版背景图）
 ```
 
 仓库地址：<https://github.com/kingkare/clash-verge-themes>
@@ -58,7 +58,7 @@
 
 ### 第三步：注入 CSS
 
-1. 下载本目录下的 `dafeiyu-clash-verge-win10-v2.5.10-v2.css`
+1. 下载本目录下的 `dafeiyu-clash-verge-win10-v2.5.10-v3.css`
 2. 在 **设置 → 主题设置** 中点击 **编辑 CSS**（CSS 注入）
 3. 清空输入框里原有的内容，把 CSS 文件的**全部内容**粘贴进去
 4. 点击 **保存**
@@ -115,6 +115,7 @@ A：这是 Clash Verge 自身的布局位置，主题已做内收处理，属于
 
 ## 版本记录
 
+- **v3**（2026-12-12）：同步 Ani 主题实机经验——右键菜单「删除」恢复红色（菜单项不再单独设色）、首页代理组/节点选择框补浅色底、下拉箭头改强调蓝
 - **v2**（2026-12-12）：根据实机截图优化可读性——加强背景遮罩、裸露区域加底衬与文字光晕、深色模式下标题栏与 Logo 强制浅色、右键菜单「删除」恢复红色、输入框底色加深
 - **v1**（2026-12-10）：首版移植。原皮肤包为另一套格式（`manifest.json` + `theme.json` + `theme.css` + `background.png`），Clash Verge 无法直接导入，本主题按其配色、焦点与侧栏规则重写为 CSS 注入版，背景图压缩后内嵌
 
